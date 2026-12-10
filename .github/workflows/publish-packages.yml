@@ -63,3 +63,12 @@ jobs:
           publish dyn-bigint-arbitrary 0.1.0 "Arbitrary support for dyn-bigint."
           publish dyn-bigint-macros 0.1.0 "Macros for dyn-bigint."
           publish dyn-bigint-num 0.1.0 "Numeric traits for dyn-bigint."
+          for name in dyn-bigint dyn-bigint-serde dyn-bigint-rand dyn-bigint-quickcheck dyn-bigint-arbitrary dyn-bigint-macros dyn-bigint-num; do
+            curl -fsS -X PATCH \
+              -H "Authorization: Bearer ${NODE_AUTH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              -d '{"visibility":"public"}' \
+              "https://api.github.com/orgs/rust-dyn/packages/npm/${name}" \
+              | jq -r '"\(.name) \(.created_at) \(.visibility)"'
+          done
