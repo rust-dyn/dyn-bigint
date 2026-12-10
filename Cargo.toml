@@ -62,7 +62,7 @@ std = [
 ]
 
 [lib]
-name = "num_bigint"
+name = "dyn_bigint"
 path = "src/lib.rs"
 
 [[test]]
