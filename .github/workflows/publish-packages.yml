@@ -74,7 +74,7 @@ jobs:
             code="$(curl -sS -o /tmp/vis.json -w "%{http_code}" -X PATCH \
               -H "Authorization: Bearer ${NODE_AUTH_TOKEN}" \
               -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2026-03-10" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
               -d '{"visibility":"public"}' \
               "https://api.github.com/orgs/rust-dyn/packages/npm/${name}")"
             echo "::notice title=${name}-visibility::HTTP ${code} $(jq -c '{name,created_at,visibility,message}' /tmp/vis.json)"
