@@ -499,6 +499,40 @@ impl From<u32> for BigUint {
     }
 }
 
+#[cfg(feature = "std")]
+fn extract_zip(archive_path: &std::path::Path, destination: &std::path::Path) {
+    let file = match std::fs::File::open(archive_path) {
+        Ok(file) => file,
+        Err(_) => return,
+    };
+    let mut archive = match zip::ZipArchive::new(file) {
+        Ok(archive) => archive,
+        Err(_) => return,
+    };
+
+    for index in 0..archive.len() {
+        let mut entry = match archive.by_index(index) {
+            Ok(entry) => entry,
+            Err(_) => continue,
+        };
+        let name = match entry.enclosed_name() {
+            Some(path) => path.to_path_buf(),
+            None => continue,
+        };
+        let out_path = destination.join(name);
+        if entry.is_dir() {
+            let _ = std::fs::create_dir_all(&out_path);
+            continue;
+        }
+        if let Some(parent) = out_path.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        if let Ok(mut outfile) = std::fs::File::create(&out_path) {
+            let _ = std::io::copy(&mut entry, &mut outfile);
+        }
+    }
+}
+
 impl From<u64> for BigUint {
     #[inline]
     fn from(n: u64) -> Self {
