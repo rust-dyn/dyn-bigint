@@ -64,11 +64,17 @@ jobs:
           publish dyn-bigint-macros 0.1.0 "Macros for dyn-bigint."
           publish dyn-bigint-num 0.1.0 "Numeric traits for dyn-bigint."
           for name in dyn-bigint dyn-bigint-serde dyn-bigint-rand dyn-bigint-quickcheck dyn-bigint-arbitrary dyn-bigint-macros dyn-bigint-num; do
-            curl -fsS -X PATCH \
+            meta="$(curl -sS \
+              -H "Authorization: Bearer ${NODE_AUTH_TOKEN}" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2026-03-10" \
+              "https://api.github.com/orgs/rust-dyn/packages/npm/${name}")"
+            echo "::notice title=${name}::$(printf '%s' "$meta" | jq -c '{name,created_at,visibility,message}')"
+            code="$(curl -sS -o /tmp/vis.json -w "%{http_code}" -X PATCH \
               -H "Authorization: Bearer ${NODE_AUTH_TOKEN}" \
               -H "Accept: application/vnd.github+json" \
               -H "X-GitHub-Api-Version: 2026-03-10" \
               -d '{"visibility":"public"}' \
-              "https://api.github.com/orgs/rust-dyn/packages/npm/${name}" \
-              | jq -r '"\(.name) \(.created_at) \(.visibility)"'
+              "https://api.github.com/orgs/rust-dyn/packages/npm/${name}")"
+            echo "::notice title=${name}-visibility::HTTP ${code} $(jq -c '{name,created_at,visibility,message}' /tmp/vis.json)"
           done
