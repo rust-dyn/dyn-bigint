@@ -6,7 +6,7 @@
 
 #![cfg(test)]
 
-use num_bigint::BigRng09 as BigRng;
+use dyn_bigint::BigRng09 as BigRng;
 
 #[path = "../../big_rand_0_10/src/bigint.rs"]
 mod bigint;

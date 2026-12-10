@@ -1,17 +1,18 @@
 [package]
-description = "Big integer implementation for Rust"
-documentation = "https://docs.rs/num-bigint"
-homepage = "https://github.com/rust-num/num-bigint"
-keywords = ["mathematics", "numerics", "bignum"]
-categories = [ "algorithms", "data-structures", "science" ]
-license = "MIT OR Apache-2.0"
-name = "num-bigint"
-repository = "https://github.com/rust-num/num-bigint"
+name = "dyn-bigint"
 version = "0.5.1"
+authors = ["rust-dyn"]
+description = "A lightweight arbitrary-precision integer library for Rust."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/rust-dyn/dyn-bigint"
+homepage = "https://github.com/rust-dyn/dyn-bigint"
+documentation = "https://docs.rs/dyn-bigint"
 readme = "README.md"
-exclude = ["/ci/*", "/.github/*"]
+keywords = ["bigint", "integer", "math", "arithmetic"]
+categories = ["mathematics"]
 edition = "2021"
 rust-version = "1.60"
+exclude = ["/ci/*", "/.github/*"]
 
 [features]
 default = ["std"]

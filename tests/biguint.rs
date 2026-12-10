@@ -1,6 +1,6 @@
-use num_bigint::Sign::Plus;
-use num_bigint::{BigInt, ToBigInt};
-use num_bigint::{BigUint, ToBigUint};
+use dyn_bigint::Sign::Plus;
+use dyn_bigint::{BigInt, ToBigInt};
+use dyn_bigint::{BigUint, ToBigUint};
 use num_integer::Integer;
 
 use std::cmp::Ordering::{Equal, Greater, Less};

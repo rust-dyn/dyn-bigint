@@ -14,6 +14,6 @@ quickcheck_macros = "1"
 version = "1"
 default-features = false
 
-[dependencies.num-bigint]
+[dependencies.dyn-bigint]
 features = ["quickcheck"]
 path = "../.."

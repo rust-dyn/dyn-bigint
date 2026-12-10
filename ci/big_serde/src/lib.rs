@@ -10,7 +10,7 @@
 
 #![cfg(test)]
 
-use num_bigint::{BigInt, BigUint};
+use dyn_bigint::{BigInt, BigUint};
 use num_traits::{One, Zero};
 use serde::{de::DeserializeOwned, Serialize};
 use serde_test::{assert_de_tokens, assert_ser_tokens, assert_tokens, Token};

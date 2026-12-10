@@ -12,6 +12,6 @@ rand_chacha = "0.9"
 rand_isaac = "0.4"
 rand_xorshift = "0.4"
 
-[dependencies.num-bigint]
+[dependencies.dyn-bigint]
 features = ["rand_0_9"]
 path = "../.."

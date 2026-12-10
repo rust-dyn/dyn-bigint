@@ -6,7 +6,7 @@
 
 #![cfg(test)]
 
-use num_bigint::BigRng010 as BigRng;
+use dyn_bigint::BigRng010 as BigRng;
 
 mod bigint;
 mod biguint;

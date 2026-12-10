@@ -2,7 +2,7 @@
 
 extern crate test;
 
-use num_bigint::{BigRng010, BigUint};
+use dyn_bigint::{BigRng010, BigUint};
 use test::Bencher;
 
 mod rng;

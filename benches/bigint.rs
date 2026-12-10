@@ -2,7 +2,7 @@
 
 extern crate test;
 
-use num_bigint::{BigInt, BigRng010, BigUint};
+use dyn_bigint::{BigInt, BigRng010, BigUint};
 use num_traits::{FromPrimitive, Num, One, Zero};
 use std::mem::replace;
 use test::Bencher;

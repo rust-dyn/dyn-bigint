@@ -442,7 +442,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from_bytes_be(b"A"),
     ///            BigUint::parse_bytes(b"65", 10).unwrap());
@@ -486,7 +486,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::{BigUint, ToBigUint};
+    /// use dyn_bigint::{BigUint, ToBigUint};
     ///
     /// assert_eq!(BigUint::parse_bytes(b"1234", 10), ToBigUint::to_biguint(&1234));
     /// assert_eq!(BigUint::parse_bytes(b"ABCD", 16), ToBigUint::to_biguint(&0xABCD));
@@ -508,7 +508,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::{BigUint};
+    /// use dyn_bigint::{BigUint};
     ///
     /// let inbase190 = &[15, 33, 125, 12, 14];
     /// let a = BigUint::from_radix_be(inbase190, 190).unwrap();
@@ -528,7 +528,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::{BigUint};
+    /// use dyn_bigint::{BigUint};
     ///
     /// let inbase190 = &[14, 12, 125, 33, 15];
     /// let a = BigUint::from_radix_be(inbase190, 190).unwrap();
@@ -543,7 +543,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// let i = BigUint::parse_bytes(b"1125", 10).unwrap();
     /// assert_eq!(i.to_bytes_be(), vec![4, 101]);
@@ -560,7 +560,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// let i = BigUint::parse_bytes(b"1125", 10).unwrap();
     /// assert_eq!(i.to_bytes_le(), vec![101, 4]);
@@ -580,7 +580,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from(1125u32).to_u32_digits(), vec![1125]);
     /// assert_eq!(BigUint::from(4294967295u32).to_u32_digits(), vec![4294967295]);
@@ -598,7 +598,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from(1125u32).to_u64_digits(), vec![1125]);
     /// assert_eq!(BigUint::from(4294967295u32).to_u64_digits(), vec![4294967295]);
@@ -617,7 +617,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from(1125u32).iter_u32_digits().collect::<Vec<u32>>(), vec![1125]);
     /// assert_eq!(BigUint::from(4294967295u32).iter_u32_digits().collect::<Vec<u32>>(), vec![4294967295]);
@@ -635,7 +635,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from(1125u32).iter_u64_digits().collect::<Vec<u64>>(), vec![1125]);
     /// assert_eq!(BigUint::from(4294967295u32).iter_u64_digits().collect::<Vec<u64>>(), vec![4294967295]);
@@ -654,7 +654,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// let i = BigUint::parse_bytes(b"ff", 16).unwrap();
     /// assert_eq!(i.to_str_radix(16), "ff");
@@ -674,7 +674,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from(0xFFFFu64).to_radix_be(159),
     ///            vec![2, 94, 27]);
@@ -695,7 +695,7 @@ impl BigUint {
     /// # Examples
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     ///
     /// assert_eq!(BigUint::from(0xFFFFu64).to_radix_le(159),
     ///            vec![27, 94, 2]);
@@ -736,7 +736,7 @@ impl BigUint {
     /// The solution exists if and only if `gcd(self, modulus) == 1`.
     ///
     /// ```
-    /// use num_bigint::BigUint;
+    /// use dyn_bigint::BigUint;
     /// use num_traits::{One, Zero};
     ///
     /// let m = BigUint::from(383_u32);

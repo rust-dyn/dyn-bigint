@@ -8,7 +8,7 @@
 // option. This file may not be copied, modified, or distributed
 // except according to those terms.
 
-//! Big Integer Types for Rust
+//! A lightweight arbitrary-precision integer library for Rust.
 //!
 //! * A [`BigUint`] is unsigned and represented as a vector of digits.
 //! * A [`BigInt`] is signed and is a combination of [`BigUint`] and [`Sign`].
@@ -20,7 +20,7 @@
 //!
 //! ```rust
 //! # fn main() {
-//! use num_bigint::BigUint;
+//! use dyn_bigint::BigUint;
 //! use num_traits::One;
 //!
 //! // Calculate large fibonacci numbers.
@@ -46,7 +46,7 @@
 #![cfg_attr(not(feature = "rand_0_10"), doc = "```ignore")]
 //! # use ::rand_0_10 as rand;
 //! use rand::{SeedableRng, rngs::SmallRng};
-//! use num_bigint::{BigInt, BigRng010};
+//! use dyn_bigint::{BigInt, BigRng010};
 //!
 //! // This seed is just for demonstration, but in most cases
 //! // you'll probably want a non-deterministic `rng`.
@@ -67,12 +67,12 @@
 //!
 //! The `std` crate feature is enabled by default, which enables [`std::error::Error`]
 //! implementations and some internal use of floating point approximations. This can be disabled by
-//! depending on `num-bigint` with `default-features = false`. Either way, the `alloc` crate is
+//! depending on `dyn-bigint` with `default-features = false`. Either way, the `alloc` crate is
 //! always required for heap allocation of the [`BigInt`]/[`BigUint`] digits.
 //!
 //! ### Random Generation
 //!
-//! `num-bigint` supports the generation of random big integers when either of the `rand_0_9` or
+//! `dyn-bigint` supports the generation of random big integers when either of the `rand_0_9` or
 //! `rand_0_10` features are enabled. The [`BigRng09`] and [`BigRng010`] traits provide extension
 //! methods for any `rand_core` RNG of their respective version, while the structs [`RandomBits`],
 //! [`UniformBigInt`], and [`UniformBigUint`] fulfill further functionality for random
@@ -82,10 +82,10 @@
 //!
 //! ```toml
 //! rand = "0.10"
-//! num-bigint = { version = "0.5", features = ["rand_0_10"] }
+//! dyn-bigint = { version = "0.5.1", features = ["rand_0_10"] }
 //! ```
 //!
-//! Note that you must use the same version of `rand` as the feature you enable in `num-bigint`.
+//! Note that you must use the same version of `rand` as the feature you enable in `dyn-bigint`.
 //! It's also fine for multiple versions to be enabled at once -- the random-distribution structs
 //! will be shared with trait implementations for each `rand` feature that is enabled, while the
 //! `BigRng` traits are distinct.
@@ -95,7 +95,7 @@
 //!
 //! ### Arbitrary Big Integers
 //!
-//! `num-bigint` supports `arbitrary` and `quickcheck` features to implement
+//! `dyn-bigint` supports `arbitrary` and `quickcheck` features to implement
 //! [`arbitrary::Arbitrary`] and [`quickcheck::Arbitrary`], respectively, for both [`BigInt`] and
 //! [`BigUint`]. These are useful for fuzzing and other forms of randomized testing.
 //!
@@ -108,7 +108,7 @@
 //!
 //! ## Compatibility
 //!
-//! The `num-bigint` crate is tested for rustc 1.60 and greater.
+//! The `dyn-bigint` crate is tested for rustc 1.60 and greater.
 
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![warn(rust_2018_idioms)]

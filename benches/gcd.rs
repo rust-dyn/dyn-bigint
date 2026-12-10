@@ -2,7 +2,7 @@
 
 extern crate test;
 
-use num_bigint::{BigRng010, BigUint};
+use dyn_bigint::{BigRng010, BigUint};
 use num_integer::Integer;
 use num_traits::Zero;
 use test::Bencher;

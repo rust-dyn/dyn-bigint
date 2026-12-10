@@ -1,6 +1,6 @@
 use crate::BigRng;
 
-use num_bigint::{BigInt, RandomBits};
+use dyn_bigint::{BigInt, RandomBits};
 use num_traits::Zero;
 use rand::distr::Uniform;
 use rand::prelude::*;
