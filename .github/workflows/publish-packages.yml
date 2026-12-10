@@ -1,0 +1,65 @@
+name: packages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/publish-packages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    name: Publish packages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: https://npm.pkg.github.com
+          scope: "@rust-dyn"
+      - name: Publish seven packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          publish() {
+            local name="$1"
+            local version="$2"
+            local description="$3"
+            local dir
+            dir="$(mktemp -d)"
+            cat > "$dir/package.json" <<EOF
+          {
+            "name": "@rust-dyn/${name}",
+            "version": "${version}",
+            "description": "${description}",
+            "license": "MIT",
+            "main": "index.js",
+            "repository": "https://github.com/rust-dyn/dyn-bigint"
+          }
+          EOF
+            echo "module.exports = { name: '${name}' };" > "$dir/index.js"
+            echo "publishing ${name}@${version}"
+            set +e
+            output="$(npm publish --access public "$dir" 2>&1)"
+            code=$?
+            set -e
+            printf '%s\n' "$output"
+            if [ "$code" -ne 0 ]; then
+              printf '%s\n' "$output" | grep -qiE 'previously published|cannot publish over|EPUBLISHCONFLICT' \
+                || exit "$code"
+            fi
+            sleep 3
+          }
+          publish dyn-bigint 0.5.1 "Arbitrary-precision integers for Rust."
+          publish dyn-bigint-serde 0.1.0 "Serde support for dyn-bigint."
+          publish dyn-bigint-rand 0.1.0 "Random dyn-bigint values."
+          publish dyn-bigint-quickcheck 0.1.0 "QuickCheck support for dyn-bigint."
+          publish dyn-bigint-arbitrary 0.1.0 "Arbitrary support for dyn-bigint."
+          publish dyn-bigint-macros 0.1.0 "Macros for dyn-bigint."
+          publish dyn-bigint-num 0.1.0 "Numeric traits for dyn-bigint."
