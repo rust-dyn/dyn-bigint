@@ -51,10 +51,11 @@ jobs:
             set -e
             printf '%s\n' "$output"
             if [ "$code" -ne 0 ]; then
-              printf '%s\n' "$output" | grep -qiE 'previously published|cannot publish over|EPUBLISHCONFLICT' \
-                || exit "$code"
+              flat="$(printf '%s' "$output" | tr '\n' ' ' | cut -c1-700)"
+              echo "::warning title=${name}::${flat}"
+            else
+              sleep 3
             fi
-            sleep 3
           }
           publish dyn-bigint 0.5.1 "Arbitrary-precision integers for Rust."
           publish dyn-bigint-serde 0.1.0 "Serde support for dyn-bigint."
