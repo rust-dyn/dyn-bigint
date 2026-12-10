@@ -1,0 +1,1 @@
+# Added `BigUInt::factorial`
